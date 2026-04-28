@@ -1,0 +1,76 @@
+<!-- page profil qui affiche et permet de modifier les informations de lutilisateur -->
+
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+
+      <!-- bouton pour revenir a la page precedente -->
+      <ion-button (click)="goBack()">
+        <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Mon Profil</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- section avatar avec photo de profil et nom de lutilisateur -->
+  <div style="display:flex; flex-direction:column; align-items:center; margin: 24px 0">
+
+    <!-- cercle colore qui remplace la photo de profil -->
+    <div style="width:80px; height:80px; border-radius:50%; background:var(--ion-color-primary);
+                display:flex; align-items:center; justify-content:center; margin-bottom:12px">
+      <ion-icon name="happy-outline" style="font-size:2.5rem; color:#fff"></ion-icon>
+    </div>
+
+    <!-- on affiche le prenom et nom et email de lutilisateur -->
+    <h2 style="margin:0; font-weight:700">{{ prenom }} {{ nom }}</h2>
+    <p style="margin:4px 0 0; color:var(--ion-color-medium)">{{ email }}</p>
+  </div>
+
+  <!-- section pour modifier les informations personnelles -->
+  <ion-list-header>
+    <ion-label>Informations</ion-label>
+  </ion-list-header>
+
+  <ion-list inset="true">
+
+    <!-- champ pour modifier le prenom -->
+    <ion-item>
+      <ion-label position="floating">Prénom</ion-label>
+      <ion-input [(ngModel)]="prenom"></ion-input>
+    </ion-item>
+
+    <!-- champ pour modifier le nom -->
+    <ion-item>
+      <ion-label position="floating">Nom</ion-label>
+      <ion-input [(ngModel)]="nom"></ion-input>
+    </ion-item>
+
+    <!-- champ pour modifier lemail -->
+    <ion-item>
+      <ion-label position="floating">Email</ion-label>
+      <ion-input [(ngModel)]="email" type="email"></ion-input>
+    </ion-item>
+    
+    <!-- bouton pour changer le mot de passe -->
+    <ion-item button>
+      <ion-icon name="lock-closed-outline" slot="start" color="medium"></ion-icon>
+      <ion-label>Changer le mot de passe</ion-label>
+    </ion-item>
+  </ion-list>
+
+  <!-- bouton pour sauvegarder les modifications du profil -->
+  <ion-button expand="block" (click)="sauvegarder()" style="margin-top:24px" color="primary">
+    <ion-icon slot="start" name="save-outline"></ion-icon>
+    Sauvegarder
+  </ion-button>
+
+  <!-- bouton pour se deconnecter et retourner a la page login -->
+  <ion-button expand="block" fill="outline" (click)="seDeconnecter()" style="margin-top:8px" color="medium">
+    <ion-icon slot="start" name="log-out-outline"></ion-icon>
+    Se déconnecter
+  </ion-button>
+
+</ion-content>

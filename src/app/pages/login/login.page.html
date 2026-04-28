@@ -1,0 +1,90 @@
+<!-- page de login qui permet a lutilisateur de se connecter ou creer un compte -->
+
+<ion-content class="login-content">
+
+  <!-- section du logo et slogan en haut de la page -->
+  <div class="logo-section">
+    <img src="assets/logo.png" style="height:60px" />
+    <p class="tagline">Suivez vos films & séries</p>
+  </div>
+
+  <!-- boutons pour switcher entre connexion et inscription -->
+  <div class="mode-toggle">
+    <button
+      [class.active]="mode === 'connexion'"
+      (click)="setMode('connexion')">
+      Connexion
+    </button>
+    <button
+      [class.active]="mode === 'inscription'"
+      (click)="setMode('inscription')">
+      Créer un compte
+    </button>
+  </div>
+
+  <!-- titre qui change selon le mode choisi par lutilisateur -->
+  <div class="form-title">
+    <p *ngIf="mode === 'connexion'">Bienvenue !<br>Connectez-vous à votre compte</p>
+    <p *ngIf="mode === 'inscription'">Créez votre compte<br>et commencez à suivre !</p>
+  </div>
+
+  <!-- champs prenom et nom affiches seulement en mode inscription -->
+  <div class="form-section" *ngIf="mode === 'inscription'">
+    <label>Prénom</label>
+    <ion-input
+      [(ngModel)]="prenom"
+      placeholder="Votre prénom"
+      class="custom-input">
+    </ion-input>
+
+    <label>Nom</label>
+    <ion-input
+      [(ngModel)]="nom"
+      placeholder="Votre nom"
+      class="custom-input">
+    </ion-input>
+  </div>
+
+  <!-- champs email et mot de passe affiches dans les deux modes -->
+  <div class="form-section">
+    <label>Email</label>
+    <ion-input
+      [(ngModel)]="email"
+      type="email"
+      placeholder="votre@email.com"
+      class="custom-input">
+    </ion-input>
+
+    <label>Mot de passe</label>
+
+    <!-- conteneur du champ mot de passe avec licone pour afficher ou cacher -->
+    <div class="password-wrapper">
+      <ion-input
+        [(ngModel)]="password"
+        [type]="showPassword ? 'text' : 'password'"
+        placeholder="........"
+        class="custom-input">
+      </ion-input>
+      
+      <!-- icone oeil pour afficher ou cacher le mot de passe -->
+      <ion-icon
+        [name]="showPassword ? 'eye-off-outline' : 'eye-outline'"
+        (click)="showPassword = !showPassword"
+        class="eye-icon">
+      </ion-icon>
+    </div>
+
+    <!-- lien mot de passe oublie visible seulement en mode connexion -->
+    <div *ngIf="mode === 'connexion'" class="forgot">
+      <span>Mot de passe oublié ?</span>
+    </div>
+  </div>
+
+  <!-- bouton de soumission dont le texte change selon le mode -->
+  <div class="btn-section">
+    <ion-button expand="block" (click)="submit()" class="submit-btn">
+      {{ mode === 'connexion' ? 'Se connecter' : 'Créer mon compte' }}
+    </ion-button>
+  </div>
+
+</ion-content>

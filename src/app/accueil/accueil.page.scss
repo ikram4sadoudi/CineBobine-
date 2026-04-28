@@ -1,0 +1,28 @@
+ion-content {
+  --background: linear-gradient(180deg, #2d3a7c 0%, #4a5272 100%);
+}
+
+.stat-card {
+  text-align: center;
+  padding: 8px;
+
+  .stat-number {
+    font-size: 2rem;
+    font-weight: bold;
+    color: white;
+  }
+
+  .stat-label {
+    font-size: 0.8rem;
+    color: white;
+  }
+}
+
+.empty-state {
+  text-align: center;
+  margin-top: 60px;
+  color: rgba(255,255,255,0.5);
+
+  ion-icon { font-size: 4rem; }
+  p { margin-top: 16px; line-height: 1.6; }
+}

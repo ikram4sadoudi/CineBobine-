@@ -1,0 +1,77 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Put style rules here that you want to apply globally. These styles are for
+ * the entire app and not just one component. Additionally, this file can be
+ * used as an entry point to import other CSS/Sass files to be included in the
+ * output CSS.
+ * For more information on global stylesheets, visit the documentation:
+ * https://ionicframework.com/docs/layout/global-stylesheets
+ */
+
+/* Core CSS required for Ionic components to work properly */
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional CSS utils that can be commented out */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/**
+ * Ionic Dark Mode
+ * -----------------------------------------------------
+ * For more info, please see:
+ * https://ionicframework.com/docs/theming/dark-mode
+ */
+
+/* @import "@ionic/angular/css/palettes/dark.always.css"; */
+/* @import "@ionic/angular/css/palettes/dark.class.css"; */
+@import '@ionic/angular/css/palettes/dark.system.css';
+ion-content {
+  --background: linear-gradient(180deg, #031054 0%, #314177 100%);
+}
+
+ion-item {
+  --background: rgba(49, 65, 119, 0.5);
+  --border-color: rgba(111, 135, 255, 0.2);
+}
+
+ion-list {
+  background: transparent !important;
+}
+
+ion-card {
+  --background: rgba(3, 16, 84, 0.7);
+}
+
+ion-alert {
+  --background: #ffffff;
+  --min-width: 280px;
+
+  .alert-button-group {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px;
+  }
+
+  .alert-button {
+    color: white !important;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 8px;
+    margin: 4px;
+  }
+
+  .alert-button.ion-color-destructive,
+  [color="destructive"] {
+    color: #eb445a !important;
+    border-color: #eb445a !important;
+  }
+}

@@ -1,0 +1,89 @@
+<!-- page aide et assistance qui explique comment utiliser lapp -->
+
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+
+      <!-- bouton fleche pour revenir a la page precedente -->
+      <ion-button (click)="goBack()">
+        <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Aide & Assistance</ion-title>
+    
+    <!-- petit texte affiche a droite du header -->
+    <ion-note slot="end" style="color:white; padding-right:16px; font-size:12px">Besoin d'aide ?</ion-note>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- titre principal de la page -->
+  <h2 style="text-align:center; margin-bottom:24px">Guide d'utilisation</h2>
+
+  <!-- carte qui explique la section tableau de bord -->
+  <ion-card>
+    <ion-card-content>
+      <ion-item lines="none">
+        <ion-icon name="home-outline" slot="start" color="primary"></ion-icon>
+        <ion-label color="primary"><strong>Tableau de bord</strong></ion-label>
+      </ion-item>
+      <ul>
+        <li>Vue d'ensemble de vos statistiques</li>
+        <li>Progression des épisodes</li>
+        <li>Accès rapide aux contenus récents</li>
+      </ul>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- carte qui explique comment gerer les films -->
+  <ion-card>
+    <ion-card-content>
+      <ion-item lines="none">
+        <ion-icon name="film-outline" slot="start" color="primary"></ion-icon>
+        <ion-label color="primary"><strong>Film</strong></ion-label>
+      </ion-item>
+      <ul>
+        <li>Organisez votre collection de films et suivez ce que vous avez vu</li>
+        <li>Marquez comme Vu / En cours / Non vu</li>
+        <li>Consultez les détails complets</li>
+      </ul>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- carte qui explique comment gerer les series -->
+  <ion-card>
+    <ion-card-content>
+      <ion-item lines="none">
+        <ion-icon name="tv-outline" slot="start" color="primary"></ion-icon>
+        <ion-label color="primary"><strong>Séries</strong></ion-label>
+      </ion-item>
+      <ul>
+        <li>Gérez toutes vos séries avec le suivi d'épisodes et les statuts de visionnage</li>
+      </ul>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- carte qui explique comment ajouter un nouveau film ou serie -->
+  <ion-card>
+    <ion-card-content>
+      <ion-item lines="none">
+        <ion-icon name="add-circle-outline" slot="start" color="primary"></ion-icon>
+        <ion-label color="primary"><strong>Ajouter</strong></ion-label>
+      </ion-item>
+      <ul>
+        <li>Ajoutez de nouveaux films ou séries à votre collection</li>
+        <li>Remplissez les informations</li>
+        <li>Pour les séries : indiquez le nombre d'épisodes</li>
+        <li>Choisissez le statut initial</li>
+      </ul>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- bouton pour contacter le support si lutilisateur a un probleme -->
+  <ion-button expand="block" fill="outline" style="margin-top:24px">
+    <ion-icon slot="start" name="chatbubble-outline"></ion-icon>
+    Besoin d'aide ? Contactez le support
+  </ion-button>
+
+</ion-content>

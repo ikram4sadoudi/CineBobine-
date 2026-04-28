@@ -1,0 +1,89 @@
+<!-- liste: affiche tous les films et series que lutilisateur a ajoutes -->
+
+<ion-header>
+  <ion-toolbar>
+    <ion-title>
+
+      <!-- logo cliquable qui ramene vers laccueil -->
+      <img src="assets/logo.png" style="height: 36px; margin-top: 4px;" routerLink="/tabs/accueil" />
+    </ion-title>
+    <ion-buttons slot="end">
+
+      <!-- bouton pour aller vers la page aide -->
+      <ion-button (click)="openHelp()" style="color:white; margin-right:-12px">
+        <ion-icon slot="icon-only" name="help-circle-outline"></ion-icon>
+      </ion-button>
+
+      <!-- bouton pour ouvrir le formulaire dajouter un film manuellement -->
+      <ion-button (click)="openAddManual()" style="color:white">
+        <ion-icon slot="icon-only" name="add-circle-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- titre de la page -->
+  <h1 style="font-size: 32px; font-weight: 800; margin-bottom: 16px;">Ma Liste</h1>
+
+  <!-- message affiche si la liste est vide -->
+  <div *ngIf="items.length === 0" style="text-align:center; margin-top: 60px; color: var(--ion-color-medium)">
+    <ion-icon name="film-outline" style="font-size: 3rem"></ion-icon>
+    <p>Aucun élément dans votre liste.</p>
+  </div>
+
+  <!-- liste affichee seulement si elle contient des elements -->
+  <ion-list *ngIf="items.length > 0">
+
+    <!-- on parcourt tous les elements de la liste avec ngFor -->
+    <ion-item-sliding *ngFor="let item of items">
+
+      <!-- chaque item est cliquable pour voir les details -->
+      <ion-item (click)="goToDetail(item, $event)" style="cursor:pointer">
+
+        <!-- image du film si pas dimage on met une image par defaut -->
+        <ion-thumbnail slot="start">
+          <img [src]="item.poster_path ? tmdb.imageUrl + item.poster_path : 'assets/icon/favicon.png'" />
+        </ion-thumbnail>
+        <ion-label>
+
+          <!-- le titre peut etre title pour les films ou name pour les series -->
+          <h2>{{ item.title || item.name }}</h2>
+
+          <!-- badge de couleur selon le statut de visionnage -->
+          <ion-badge [color]="item.status === 'vu' ? 'success' : item.status === 'en_cours' ? 'warning' : 'medium'">
+            {{ item.status | statusLabel }}
+          </ion-badge>
+        </ion-label>
+
+        <!-- menu deroulant pour changer le statut directement depuis la liste -->
+        <ion-select
+          slot="end"
+          [value]="item.status"
+          (ionChange)="changeStatus(item, $event.detail.value)"
+          interface="popover">
+          <ion-select-option value="vu">Vu</ion-select-option>
+          <ion-select-option value="en_cours">En cours</ion-select-option>
+          <ion-select-option value="non_vu">Non vu</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <!-- options qui apparaissent quand on glisse lelement vers la gauche -->
+      <ion-item-options side="end">
+
+        <!-- bouton pour partager le film avec dautres personnes -->
+        <ion-item-option color="primary" (click)="shareItem(item)">
+          <ion-icon slot="icon-only" name="share-outline"></ion-icon>
+        </ion-item-option>
+
+        <!-- bouton pour supprimer lelement de la liste -->
+        <ion-item-option color="danger" (click)="confirmDelete(item.id)">
+          <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+        </ion-item-option>
+      </ion-item-options>
+
+    </ion-item-sliding>
+  </ion-list>
+
+</ion-content>

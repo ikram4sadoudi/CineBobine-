@@ -1,0 +1,115 @@
+<!-- acceuil : la premiere page que lutilisateur voit quand il ouvre lapp -->
+<ion-header>
+  <ion-toolbar>
+    <ion-title>
+
+      <!-- on affiche le logo de lapp dans le header -->
+      <img src="assets/logo.png" style="height: 36px; margin-top: 4px;" />
+    </ion-title>
+    <ion-buttons slot="end">
+
+      <!-- bouton pour aller vers la page aide et assistance -->
+      <ion-button (click)="openHelp()" style="color:white; margin-right:-12px">
+        <ion-icon slot="icon-only" name="help-circle-outline"></ion-icon>
+      </ion-button>
+
+      <!-- bouton pour ouvrir le formulaire dajouter un film manuellement -->
+      <ion-button (click)="openAddManual()" style="color:white">
+        <ion-icon slot="icon-only" name="add-circle-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- titre de bienvenue et sous titre tableau de bord -->
+  <h1 style="font-size: 32px; font-weight: 800; margin-bottom: 4px;">Bienvenue</h1>
+  <div style="text-align: center; margin-bottom: 16px;">
+    <h2 style="font-size: 16px; font-weight: 600; margin: 0;">Tableau de bord</h2>
+    <p style="font-size: 13px; color: var(--ion-color-medium); margin: 0;">Aperçu de votre activité</p>
+  </div>
+
+  <!-- section des statistiques-->
+  <ion-grid>
+    <ion-row>
+      <ion-col>
+
+        <!-- carte verte pour les films que lutilisateur a deja vus -->
+        <ion-card color="success">
+          <ion-card-content class="stat-card">
+            <div class="stat-number">{{ stats.vu }}</div>
+            <div class="stat-label">Vus</div>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+      <ion-col>
+
+        <!-- carte orange pour les films en cours de visionnage -->
+        <ion-card color="warning">
+          <ion-card-content class="stat-card">
+            <div class="stat-number">{{ stats.en_cours }}</div>
+            <div class="stat-label">En cours</div>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+      <ion-col>
+
+        <!-- carte grise pour les films pas encore vus -->
+        <ion-card color="medium">
+          <ion-card-content class="stat-card">
+            <div class="stat-number">{{ stats.non_vu }}</div>
+            <div class="stat-label">À voir</div>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <!-- titre de la section des ajouts recents -->
+  <ion-list-header>
+    <ion-label>Ajouts récents</ion-label>
+  </ion-list-header>
+
+  <!-- on affiche la liste seulement si elle contient des elements -->
+  <ion-list *ngIf="recentItems.length > 0">
+
+    <!-- on parcourt les elements recents avec ngFor -->
+    <ion-item-sliding *ngFor="let item of recentItems">
+
+      <!-- chaque item est cliquable pour voir les details du film -->
+      <ion-item (click)="goToDetail(item)" style="cursor:pointer">
+
+        <!-- image du film, si pas dimage on met une image par defaut -->
+        <ion-thumbnail slot="start">
+          <img [src]="item.poster_path ? tmdb.imageUrl + item.poster_path : 'assets/icon/favicon.png'" />
+        </ion-thumbnail>
+        <ion-label>
+
+          <!-- le titre peut etre title pour les films ou name pour les series -->
+          <h2>{{ item.title || item.name }}</h2>
+          
+          <!-- badge de couleur selon le statut du film -->
+          <ion-badge [color]="item.status === 'vu' ? 'success' : item.status === 'en_cours' ? 'warning' : 'medium'">
+            {{ item.status | statusLabel }}
+          </ion-badge>
+        </ion-label>
+      </ion-item>
+
+      <!-- option qui apparait quand on glisse vers la gauche pour supprimer -->
+      <ion-item-options side="end">
+        <ion-item-option color="danger" (click)="confirmDelete(item.id)">
+          <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+        </ion-item-option>
+      </ion-item-options>
+
+    </ion-item-sliding>
+  </ion-list>
+
+  <!-- message affiche si la liste est vide -->
+  <div *ngIf="recentItems.length === 0" class="empty-state">
+    <ion-icon name="film-outline" size="large"></ion-icon>
+    <p>Aucun film dans votre liste.<br>Allez dans Recherche pour en ajouter !</p>
+  </div>
+
+</ion-content>

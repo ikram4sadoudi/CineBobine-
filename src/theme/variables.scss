@@ -1,0 +1,27 @@
+:root {
+  --ion-background-color: #1e2a45;
+  --ion-background-color-rgb: 30, 42, 69;
+
+  --ion-text-color: #ffffff;
+  --ion-text-color-rgb: 255, 255, 255;
+
+  --ion-color-primary: #4361ee;
+  --ion-color-primary-rgb: 67, 97, 238;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-shade: #3a55d1;
+  --ion-color-primary-tint: #5671f0;
+
+  ion-toolbar {
+  --background: #5a5e6b !important;
+  --color: #ffffff !important;
+}
+ion-tab-bar {
+  --background: #5a5e6b !important;
+  --color: #8899bb !important;
+  --color-selected: #4361ee !important;
+}
+  
+
+  --ion-card-background: #1a2340;
+  --ion-item-background: #1a2340;
+}

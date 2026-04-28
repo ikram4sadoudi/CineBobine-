@@ -1,0 +1,108 @@
+.login-content {
+  --background: #5a5e6b;
+}
+
+.logo-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 60px;
+  margin-bottom: 24px;
+
+  .tagline {
+    color: var(--ion-color-medium);
+    font-size: 0.9rem;
+    margin-top: 8px;
+  }
+}
+
+.mode-toggle {
+  display: flex;
+  background: #fff;
+  border-radius: 12px;
+  margin: 0 24px 24px;
+  padding: 4px;
+
+  button {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    background: transparent;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    color: var(--ion-color-medium);
+    cursor: pointer;
+    transition: all 0.2s;
+
+    &.active {
+      background: var(--ion-color-primary);
+      color: #fff;
+      font-weight: 600;
+    }
+  }
+}
+
+.form-title {
+  text-align: center;
+  color: var(--ion-color-primary);
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.form-section {
+  padding: 0 24px;
+  margin-bottom: 8px;
+
+  label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+    margin-top: 14px;
+    color: #333;
+  }
+
+  .custom-input {
+    --background: #fff;
+    --border-radius: 8px;
+    --padding-start: 12px;
+    border-radius: 8px;
+    border: 1.5px solid var(--ion-color-primary);
+  }
+}
+
+.password-wrapper {
+  position: relative;
+
+  .eye-icon {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.2rem;
+    color: var(--ion-color-medium);
+    cursor: pointer;
+    z-index: 10;
+  }
+}
+
+.forgot {
+  text-align: right;
+  margin-top: 6px;
+
+  span {
+    color: var(--ion-color-primary);
+    font-size: 0.82rem;
+    cursor: pointer;
+  }
+}
+
+.btn-section {
+  padding: 24px 24px 0;
+
+  .submit-btn {
+    --border-radius: 12px;
+  }
+}

@@ -1,0 +1,118 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>
+      <img src="assets/logo.png" style="height: 36px; margin-top: 4px; cursor: pointer;" routerLink="/tabs/accueil" />
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="openHelp()" style="color:white; margin-right:-12px">
+        <ion-icon slot="icon-only" name="help-circle-outline"></ion-icon>
+      </ion-button>
+      <ion-button (click)="openAddManual()" style="color:white">
+        <ion-icon slot="icon-only" name="add-circle-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+  <ion-toolbar>
+    <ion-searchbar
+      [(ngModel)]="query"
+      (ionInput)="search()"
+      placeholder="Rechercher un film ou série">
+    </ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <ion-spinner *ngIf="loading" style="display:block; margin: 20px auto"></ion-spinner>
+
+  <ion-list>
+    <ion-item *ngFor="let item of results" (click)="goToDetail(item)" style="cursor:pointer">
+      <ion-thumbnail slot="start">
+        <img [src]="item.poster_path ? tmdb.imageUrl + item.poster_path : 'assets/no-poster.png'" />
+      </ion-thumbnail>
+      <ion-label>
+        <h2>{{ item.title || item.name }}</h2>
+        <p>{{ item.media_type === 'tv' ? 'Série' : 'Film' }}</p>
+      </ion-label>
+      <ion-button 
+        slot="end" 
+        (click)="toggle(item); $event.stopPropagation()"
+        [fill]="isAdded(item.id) ? 'solid' : 'outline'"
+        [color]="isAdded(item.id) ? 'success' : 'primary'">
+        <ion-icon slot="icon-only" [name]="isAdded(item.id) ? 'checkmark-outline' : 'add-outline'"></ion-icon>
+      </ion-button>
+    </ion-item>
+  </ion-list>
+
+  <div *ngIf="results.length === 0 && query.length > 1 && !loading"
+       style="text-align:center; margin-top:40px; color:var(--ion-color-medium)">
+    <p>Aucun résultat pour "{{ query }}"</p>
+  </div>
+
+</ion-content>
+
+<!-- pour le modal ajout manuel -->
+<ion-modal [isOpen]="showModal" (didDismiss)="showModal = false" [backdropDismiss]="false">
+  <ng-template>
+    <ion-header>
+      <ion-toolbar color="primary">
+        <ion-title>Ajouter manuellement</ion-title>
+        <ion-buttons slot="end">
+          <ion-button (click)="closeModal()">
+            <ion-icon slot="icon-only" name="close-outline"></ion-icon>
+          </ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content class="ion-padding">
+
+      <!-- pour le type -->
+      <ion-segment [(ngModel)]="manualType" style="margin-bottom:16px">
+        <ion-segment-button value="movie">
+          <ion-icon name="film-outline"></ion-icon>
+          <ion-label>Film</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="tv">
+          <ion-icon name="tv-outline"></ion-icon>
+          <ion-label>Série</ion-label>
+        </ion-segment-button>
+      </ion-segment>
+
+      <!-- pour le titre -->
+      <ion-item>
+        <ion-label position="floating">Titre *</ion-label>
+        <ion-input [(ngModel)]="manualTitle" placeholder="Nom du film ou de la série"></ion-input>
+      </ion-item>
+
+      <!-- pour lannée -->
+      <ion-item>
+        <ion-label position="floating">Année</ion-label>
+        <ion-input [(ngModel)]="manualYear" type="number" placeholder="2024"></ion-input>
+      </ion-item>
+
+      <!--pour les genres -->
+      <ion-item>
+        <ion-label position="floating">Genres (séparés par des virgules)</ion-label>
+        <ion-input [(ngModel)]="manualGenres" placeholder="Action, Thriller..."></ion-input>
+      </ion-item>
+
+      <!-- pour les synopsis -->
+      <ion-item>
+        <ion-label position="floating">Synopsis</ion-label>
+        <ion-textarea [(ngModel)]="manualOverview" rows="3" placeholder="Description..."></ion-textarea>
+      </ion-item>
+
+      <!-- pour les saisons (que pour serie) -->
+      <ion-item *ngIf="manualType === 'tv'">
+        <ion-label position="floating">Nombre de saisons</ion-label>
+        <ion-input [(ngModel)]="manualSeasons" type="number" placeholder="1"></ion-input>
+      </ion-item>
+
+      <ion-button expand="block" (click)="addManual()" style="margin-top:24px" color="primary">
+        <ion-icon slot="start" name="add-outline"></ion-icon>
+        Ajouter à ma liste
+      </ion-button>
+
+    </ion-content>
+  </ng-template>
+</ion-modal>

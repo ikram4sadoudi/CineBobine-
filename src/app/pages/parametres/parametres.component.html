@@ -1,0 +1,148 @@
+<!-- page parametres qui permet a lutilisateur de configurer lapp -->
+
+<ion-header>
+  <ion-toolbar style="--background: #5a5e6b; --color: #ffffff;">
+
+    <!-- logo de lapp dans le header -->
+    <!-- logo de lapp dans le header, clic pour revenir a laccueil -->
+<ion-title (click)="goHome()" style="cursor: pointer;">  <img src="assets/logo.png" style="height: 36px; margin-top: 4px;" />
+</ion-title>
+    <ion-buttons slot="end">
+
+      <!-- bouton pour aller vers la page aide -->
+      <ion-button (click)="openHelp()" style="color:white; margin-right:-12px">
+        <ion-icon slot="icon-only" name="help-circle-outline"></ion-icon>
+      </ion-button>
+
+      <!-- bouton pour ouvrir le formulaire dajouter un film manuellement -->
+      <ion-button (click)="openAddManual()" style="color:white">
+        <ion-icon slot="icon-only" name="add-circle-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- titre de la page -->
+  <h1>
+    <ion-label style="font-size: 32px; font-weight: 800;">Paramètres</ion-label>
+  </h1>
+
+  <!-- section compte qui affiche les infos de lutilisateur -->
+  <ion-list-header>
+    <ion-label>Compte</ion-label>
+  </ion-list-header>
+
+  <ion-list inset="true">
+
+    <!-- item cliquable pour aller vers la page profil -->
+    <ion-item button (click)="goToProfil()">
+      <div slot="start" class="avatar-circle">
+        <ion-icon name="happy-outline"></ion-icon>
+      </div>
+      <ion-label>
+
+        <!-- on affiche le nom et email de lutilisateur -->
+        <h2>{{ userName }}</h2>
+        <p>{{ userEmail }}</p>
+      </ion-label>
+      <ion-icon name="chevron-forward-outline" slot="end" color="light"></ion-icon>
+    </ion-item>
+  </ion-list>
+
+  <!-- section affichage pour personaliser laspect de lapp -->
+  <ion-list-header>
+    <ion-label>Affichage</ion-label>
+  </ion-list-header>
+
+  <ion-list inset="true">
+
+    <!-- toggle pour activer ou desactiver le mode sombre -->
+    <ion-item>
+      <ion-icon [name]="darkMode ? 'moon-outline' : 'sunny-outline'" slot="start" color="light"></ion-icon>
+      <ion-label>Mode sombre</ion-label>
+      <ion-toggle slot="end" [(ngModel)]="darkMode" (ionChange)="toggleDarkMode()"></ion-toggle>
+    </ion-item>
+
+    <!-- select pour choisir la taille du texte -->
+    <ion-item>
+      <ion-icon name="reorder-four-outline" slot="start" color="light"></ion-icon>
+      <ion-label>Taille du texte</ion-label>
+      <ion-select slot="end" [(ngModel)]="textSize" interface="popover">
+        <ion-select-option value="petit">Petit</ion-select-option>
+        <ion-select-option value="standard">Standard</ion-select-option>
+        <ion-select-option value="grand">Grand</ion-select-option>
+      </ion-select>
+    </ion-item>
+  </ion-list>
+
+  <!-- section notifications pour activer les rappels -->
+  <ion-list-header>
+    <ion-label>Notifications</ion-label>
+  </ion-list-header>
+
+  <ion-list inset="true">
+
+    <!-- toggle pour activer ou desactiver les rappels quotidiens -->
+    <ion-item>
+      <ion-icon name="notifications-outline" slot="start" color="light"></ion-icon>
+      <ion-label>Rappels quotidiens</ion-label>
+      <ion-toggle slot="end" [(ngModel)]="notifications"></ion-toggle>
+    </ion-item>
+  </ion-list>
+
+  <!-- section donnees pour gerer les donnees de lapp -->
+  <ion-list-header>
+    <ion-label>Données</ion-label>
+  </ion-list-header>
+
+  <ion-list inset="true">
+
+    <!-- bouton pour supprimer tous les films de la liste -->
+    <ion-item button (click)="clearWatchlist()">
+      <ion-icon name="trash-outline" slot="start" color="danger"></ion-icon>
+      <ion-label color="danger">Vider ma liste</ion-label>
+    </ion-item>
+  </ion-list>
+
+  <!-- section aide avec acces au centre daide et au support -->
+  <ion-list-header>
+    <ion-label>Aide</ion-label>
+  </ion-list-header>
+
+  <ion-list inset="true">
+
+    <!-- bouton pour aller vers le centre daide -->
+    <ion-item button>
+      <ion-icon name="help-circle-outline" slot="start" color="light"></ion-icon>
+      <ion-label>Centre d'aide</ion-label>
+      <ion-icon name="chevron-forward-outline" slot="end" color="light"></ion-icon>
+    </ion-item>
+
+    <!-- bouton pour contacter le support par email -->
+    <ion-item button (click)="contactSupport()">
+      <ion-icon name="mail-outline" slot="start" color="light"></ion-icon>
+      <ion-label>Contacter le support</ion-label>
+      <ion-icon name="chevron-forward-outline" slot="end" color="light"></ion-icon>
+    </ion-item>
+  </ion-list>
+
+  <!-- section a propos qui affiche les infos de lapp -->
+  <ion-list-header>
+    <ion-label>À propos</ion-label>
+  </ion-list-header>
+
+  <ion-list inset="true">
+    
+    <!-- informations sur la version de lapp -->
+    <ion-item>
+      <ion-icon name="information-circle-outline" slot="start" color="light"></ion-icon>
+      <ion-label>
+        <h2>CinéBobine</h2>
+        <p>Version 1.0.0</p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+</ion-content>

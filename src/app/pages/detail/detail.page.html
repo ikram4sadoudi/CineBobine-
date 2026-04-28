@@ -1,0 +1,109 @@
+<!-- page detail qui affiche les informations completes dun film ou serie -->
+
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+
+      <!-- bouton retour qui ramene vers laccueil si pas de page precedente -->
+      <ion-back-button defaultHref="/tabs/accueil"></ion-back-button>
+    </ion-buttons>
+
+    <!-- titre de la page qui affiche le nom du film ou serie -->
+    <ion-title>{{ media?.title || media?.name }}</ion-title>
+    <ion-buttons slot="end">
+      
+      <!-- bouton pour partager le film avec dautres personnes -->
+      <ion-button (click)="share()">
+        <ion-icon slot="icon-only" name="share-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<!-- contenu affiche seulement si les donnees du film sont chargees -->
+<ion-content *ngIf="media">
+
+  <!-- image de couverture du film en haut de la page -->
+  <img [src]="tmdb.imageUrl + media.poster_path"
+       style="width:100%; max-height:400px; object-fit:cover" />
+
+  <div class="ion-padding">
+
+    <!-- titre et annee de sortie du film -->
+    <h1>{{ media.title || media.name }}</h1>
+    <p style="color: var(--ion-color-medium)">{{ media.release_date || media.first_air_date | date:'yyyy' }}</p>
+
+    <!-- segment pour changer le statut de visionnage du film -->
+    <ion-segment [value]="currentStatus" (ionChange)="changeStatus($any($event.detail.value))">
+      <ion-segment-button value="non_vu">
+        <ion-label>À voir</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="en_cours">
+        <ion-label>En cours</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="vu">
+        <ion-label>Vu</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+
+    <!-- bouton ajouter visible seulement si le film nest pas encore dans la liste -->
+    <div *ngIf="media.number_of_seasons" style="margin-top: 20px;">
+
+      <h3 style="margin-bottom: 8px;">Progression</h3>
+
+      <!-- Saison -->
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+        <span style="font-size: 15px; font-weight: 500;">Saison</span>
+        <div style="display: flex; align-items: center; gap: 16px;">
+          <ion-button fill="outline" size="small" (click)="decrementSeason()" [disabled]="currentSeason <= 1">
+            <ion-icon slot="icon-only" name="remove-outline"></ion-icon>
+          </ion-button>
+          <span style="font-size: 18px; font-weight: 700; min-width: 24px; text-align: center;">
+            {{ currentSeason }} / {{ media.number_of_seasons }}
+          </span>
+          <ion-button fill="outline" size="small" (click)="incrementSeason()" [disabled]="currentSeason >= media.number_of_seasons">
+            <ion-icon slot="icon-only" name="add-outline"></ion-icon>
+          </ion-button>
+        </div>
+      </div>
+
+      <!-- Épisode -->
+      <div style="display: flex; align-items: center; justify-content: space-between;">
+        <span style="font-size: 15px; font-weight: 500;">Épisode</span>
+        <div style="display: flex; align-items: center; gap: 16px;">
+          <ion-button fill="outline" size="small" (click)="decrementEpisode()" [disabled]="currentEpisode <= 0">
+            <ion-icon slot="icon-only" name="remove-outline"></ion-icon>
+          </ion-button>
+          <span style="font-size: 18px; font-weight: 700; min-width: 24px; text-align: center;">
+            {{ currentEpisode }} / {{ maxEpisodes }}
+          </span>
+          <ion-button fill="outline" size="small" (click)="incrementEpisode()" [disabled]="currentEpisode >= maxEpisodes">
+            <ion-icon slot="icon-only" name="add-outline"></ion-icon>
+          </ion-button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- bouton desactive visible seulement si le film est deja dans la liste -->
+    <ion-button expand="block" (click)="toggleWatchlist()" style="margin-top:16px"
+      [color]="isInWatchlist ? 'success' : 'primary'">
+      <ion-icon slot="start" [name]="isInWatchlist ? 'checkmark-outline' : 'add-outline'"></ion-icon>
+      {{ isInWatchlist ? 'Dans ma liste' : 'Ajouter à ma liste' }}
+    </ion-button>
+
+    <!-- synopsis du film ou message par defaut si pas de synopsis -->
+    <h3>Synopsis</h3>
+    <p>{{ media.overview || 'Aucun synopsis disponible.' }}</p>
+
+  </div>
+
+</ion-content>
+
+<!-- contenu affiche pendant le chargement des donnees -->
+<ion-content *ngIf="!media">
+  <div style="text-align:center; margin-top:40px">
+    <ion-spinner></ion-spinner>
+    <p>Chargement...</p>
+  </div>
+</ion-content>
